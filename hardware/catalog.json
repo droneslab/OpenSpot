@@ -87,12 +87,12 @@
     "revision": "r1",
     "file": "mounts/swap/swap-receiver.step",
     "printRotation": [
-      -0.012067,
+      179.987933,
       0,
       0
     ],
     "lift": -65,
-    "note": "Rail feet down. Inspect the bridge below the receiver. Trial-fit the latch before loading.",
+    "note": "Broad receiver face down, rail feet up. Check support under the channel and keep the latch clear. Trial-fit before loading.",
     "alternate": false
   },
   {
