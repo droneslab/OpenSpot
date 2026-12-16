@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if ! command -v node >/dev/null; then echo 'Install Node.js 20 or newer first.'; exit 1; fi
+if [ ! -f node_modules/three/build/three.module.min.js ] || [ ! -f node_modules/occt-import-js/dist/occt-import-js.wasm ]; then
+ npm ci --ignore-scripts --no-audit --no-fund
+fi
+if [ "${1:-}" = "--reference" ]; then
+ node geometry.cjs "$2"
+ shift 2
+fi
+exec node serve.cjs "$@"

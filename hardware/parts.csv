@@ -1,0 +1,13 @@
+id,title,module,revision,standard_qty,replaces,step,print_and_fit
+aux-riser,Auxiliary riser,aux,r1,1,,hardware/mounts/aux/aux-riser.step,"Deck face down, feet upward. Check foot holes and rail access."
+aux-enclosure,Auxiliary box,aux,r1,1,,hardware/mounts/aux/aux-enclosure.step,"Base down. Four Ø6.5 × 20 mm M5 pilots, 0.1 mm entry bevel. Inspect internal overhangs."
+aux-lid-liner,Lid liner,aux,r1,1,,hardware/mounts/aux/aux-lid-liner.step,"Flat face down, locating lip up. Check four Ø5.5 mm screw paths."
+aux-lidar-plate,LiDAR plate,aux,r1,1,,hardware/mounts/aux/aux-lidar-plate.step,Flat underside down. Verify the OS-0 bolt pattern and connector clearance before fastening.
+radio-bullet-mount,Bullet AC mount,radio,r1,1,,hardware/mounts/radio/radio-bullet-mount.step,Upright. Inspect clamp bridges and add support where needed. Confirm antenna clearance.
+swap-receiver,Swap receiver,swap,r1,1,,hardware/mounts/swap/swap-receiver.step,"Broad receiver face down, rail feet up. Check support under the channel and keep the latch clear. Trial-fit before loading."
+compute-box,Compute box,compute,r2,1,,hardware/mounts/compute/compute-box.step,Base down. Four Ø6.5 × 20 mm M5 top bores with 0.1 mm entry bevels. Check screw clearance through the beacon box.
+beacon-enclosure,Beacon box,beacon,r1,1,,hardware/mounts/beacon/beacon-enclosure.step,Base down. Check converter and cable clearances before fitting the lid.
+beacon-lid,Beacon lid,beacon,r1,1,,hardware/mounts/beacon/beacon-lid.step,Flat underside down. Check hinge and pin fit before final assembly.
+swap-beacon-plate,Beacon sensor plate,swap,r1,1,,hardware/mounts/swap/swap-beacon-plate.step,Mating face down. Inspect the side wings for supports and test the receiver fit.
+swap-accessory-plate,Utility plate,swap,r1,0,swap-beacon-plate,hardware/mounts/swap/swap-accessory-plate.step,Mating face down. Prior configuration. Check the updated receiver fit.
+swap-zed2i-plate,ZED 2i plate,swap,r1,0,swap-beacon-plate,hardware/mounts/swap/swap-zed2i-plate.step,Mating face down. Prior configuration. Inspect camera bracket supports.

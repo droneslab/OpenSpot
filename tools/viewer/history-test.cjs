@@ -1,0 +1,41 @@
+// Test changes with a separate repository, without modifying the user's parts.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const cp=require('node:child_process'),assert=require('node:assert/strict');
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'openspot-history-'));
+const git=(...args)=>cp.execFileSync('git',['-C',root,...args],{encoding:'utf8'}).trim();
+const write=(name,obj)=>fs.writeFileSync(path.join(root,name),JSON.stringify(obj));
+const commit=()=>{git('add','hardware');git('-c','user.name=Test','-c','user.email=test@example.invalid','-c','commit.gpgsign=false','commit','-qm','fixture');return git('rev-parse','HEAD')};
+try{
+ fs.mkdirSync(path.join(root,'hardware/configurations'),{recursive:true});
+ fs.mkdirSync(path.join(root,'hardware/mounts'));
+ fs.mkdirSync(path.join(root,'tools/viewer'),{recursive:true});
+ for(const file of ['history.cjs','geometry.cjs'])fs.copyFileSync(path.join(__dirname,file),path.join(root,'tools/viewer',file));
+ git('init','-q');
+ const parts=['first','second'].map(id=>({id,file:'mounts/'+id+'.step',lift:0}));
+ const config={placements:{first:[1],second:[2]},sourceSHA256:'original'};
+ write('hardware/configurations/payload.json',config);
+ write('hardware/catalog.json',parts);
+ for(const p of parts)write('hardware/'+p.file,p.id);
+ const first=commit();
+ const api=require(path.join(root,'tools/viewer/history.cjs'));
+ const read=()=>api.provenance(api.inputs(),api.head());
+ parts[1].lift=10;
+ write('hardware/catalog.json',parts);
+ assert(read().second.localTime);assert.equal(read().first.localTime,null);
+ const second=commit();
+ assert.equal(read().first.commit,first);assert.equal(read().second.commit,second);
+ write('hardware/'+parts[0].file,'new solid');
+ assert(read().first.localTime);
+ const third=commit();
+ assert.equal(read().first.commit,third);assert.equal(read().second.commit,second);
+ config.placements.first=[3];
+ write('hardware/configurations/payload.json',config);
+ const fourth=commit();
+ assert.equal(read().first.commit,fourth);assert.equal(read()._reference.commit,first);
+ const snapshot=cp.execFileSync(process.execPath,[path.join(root,'tools/viewer/history.cjs')]);
+ fs.writeFileSync(path.join(root,api.archivePath),snapshot);
+ fs.renameSync(path.join(root,'.git'),path.join(root,'saved-git'));
+ assert.equal(read().first.commit,fourth);
+ assert.equal(read().second.commit,second);
+ console.log('Per-part history, local edits, placements, references and archive passed.');
+}finally{fs.rmSync(root,{recursive:true,force:true})}

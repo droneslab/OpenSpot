@@ -1,0 +1,7 @@
+{
+  "name": "openspot-viewer",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {"start":"node serve.cjs","test":"node test.cjs"},
+  "dependencies":{"occt-import-js":"0.0.23","three":"0.180.0"}
+}

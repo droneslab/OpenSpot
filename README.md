@@ -1,65 +1,44 @@
 # OpenSpot
 
-**OpenSpot** is a public-alpha, modular payload platform for Boston Dynamics Spot. It brings together field-swappable sensor mounts, onboard compute, power and networking integration, and a forthcoming handheld operator system for field robotics research.
+OpenSpot is a modular research payload for Boston Dynamics Spot. It pairs onboard compute and sensing with a field wireless bridge and a removable sensor plate. This **public alpha** includes the mount designs and a local 3D workshop for inspecting and printing them.
 
-OpenSpot is intended to reduce the repeated mechanical, electrical, and deployment work required before a research team can begin collecting data or testing autonomy on Spot. The current release documents a field-tested prototype; it is not a finished product or a safety-certified system.
+[Start the workshop](docs/quickstart.md) · [Browse STEP files](hardware/README.md) · [Print and check fit](docs/printing.md) · [Explore the network](docs/networking.md)
 
-![OpenSpot payload system](media/payloads.png)
+![OpenSpot workshop showing the assembled mounts with the auxiliary box selected](media/workshop.jpg)
 
-## System at a glance
+## Inspect the payload
 
-| Layer | Reference implementation | Status |
-| --- | --- | --- |
-| Mechanical | Modular mounts for compute, LiDAR, radio, auxiliary electronics, and hot-swappable sensors | **Available — alpha CAD** |
-| Compute and sensing | NVIDIA Jetson Orin, Ouster OS0, IMU/GNSS, and optional camera payloads | **Reference configuration documented** |
-| Networking | 2.5 GbE payload network and point-to-point Ubiquiti wireless bridge | **Architecture documented; validation pending** |
-| Power and electronics | Spot GXP power distribution, conversion, switching, and passive PoE | **Partially documented** |
-| OpenSpot Operator | Steam Deck GUI and Jetson control daemon | **Coming soon — experimental repository** |
-| Reproducible release | BOM, wiring package, editable source CAD, assembly guide, calibration, and field test data | **Planned** |
+Install Node.js 20 or newer with npm. From a terminal on macOS or Linux, run the following commands.
 
-## Repository layout
-
-```text
-OpenSpot/
-├── hardware/              Mechanical payload designs and inventory
-├── docs/                  Architecture, networking, status, and roadmap
-├── media/                 Project figures and field media
-├── CONTRIBUTING.md        Contribution and validation expectations
-└── LICENSES/              Component-specific licenses
+```sh
+git clone https://github.com/droneslab/OpenSpot.git
+cd OpenSpot
+./tools/viewer/launch
 ```
 
-User-facing build documentation will live in the [OpenSpot Wiki](https://github.com/droneslab/OpenSpot/wiki), including CAD, 3D printing, assembly, electronics, networking, and Operator setup. The repository retains the [hardware inventory](hardware/README.md), [network architecture](docs/networking.md), and [release roadmap](docs/roadmap.md) alongside the source files.
+The first launch downloads dependencies and converts the STEP files locally. Select a part to see its revision, commit and update time. Drag **Explode** to separate the stacks, then download STL or 3MF. See the [quick start](docs/quickstart.md) for Windows, batch exports and troubleshooting.
 
-## Reference configuration
+## Choose what to print
 
-The current prototype combines:
+The [parts list](hardware/parts.csv) covers ten mounts for the standard build and two alternative sensor plates. Print one plate per receiver. The [hardware index](hardware/README.md) links each STEP file and explains which parts mate. The gimbal is a separate design under `hardware/gimbal/`.
 
-- Boston Dynamics Spot with a GXP power and network interface;
-- an NVIDIA Jetson Orin compute module;
-- an Ouster OS0 LiDAR and optional hot-swappable sensor plate;
-- a 2.5 GbE payload switch;
-- a pair of Ubiquiti Bullet radios configured as a field wireless bridge; and
-- an operator-side access point and portable power source.
+Both the auxiliary box and compute box r2 have four Ø6.5 mm top seats for M5 heat-set inserts. **Try a coupon first.** Only the coupon has a reported fit result. The [printing guide](docs/printing.md) covers the two different screw paths and the checks to make before committing to a full box.
 
-This is a reference configuration, not a procurement specification. Exact component revisions, cable assemblies, power protection, environmental limits, and substitutions will be frozen with the first reproducible hardware release.
+## Reference system
 
-## Current limitations
+![OpenSpot prototype with its payload modules](media/payloads.png)
 
-- Published mechanical files are STEP exports; preferred native CAD source and manufacturing drawings are not yet available.
-- The electrical schematic, connector schedule, complete BOM, power budget, and thermal characterization are incomplete.
-- Network range, latency, jitter, and packet-loss claims have not yet been released as repeatable tests.
-- The payload has not been independently reproduced by another team.
-- OpenSpot Operator is experimental and is not represented as a certified emergency-stop or safety controller.
+The team uses an NVIDIA Jetson Orin and an **Ouster OS-0** LiDAR. The optional local assembly overlay shows an OS-1 placeholder. Check the physical OS-0 against the plate and cable route before fastening.
 
-Do not fabricate or operate this system without reviewing Boston Dynamics' payload requirements and performing an independent mechanical, electrical, and operational safety assessment.
+Spot’s GXP interface connects the payload to a 2.5 GbE switch. Two Ubiquiti Bullet radios bridge the network to an operator-side access point with portable power. See the [network diagram](docs/networking.md) for the example addresses and power paths. The Steam Deck interface and Jetson daemon remain experimental.
 
-## Roadmap
+[Watch the prototype demonstration](media/real-world-demo.gif) · [Read the documentation](docs/README.md) · [Review release criteria](docs/roadmap.md)
 
-The project is moving through four release gates: documented alpha hardware, reproducible hardware, reproducible software bring-up, and measured field validation. See [docs/roadmap.md](docs/roadmap.md) for the acceptance criteria for each gate.
+## Build status and contributions
 
-## Contributing
+Prototype demonstrations predate validation of these mount revisions. Native CAD history, drawings, complete BOM, wiring, power and thermal measurements, network benchmarks and an independent rebuild are still pending. Review Boston Dynamics’ payload requirements and assess the mechanical, electrical and operational risks before fabrication or use. Operator has no certified emergency-stop function.
 
-Issues, corrections, reproduction reports, and new payload adapters are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes. In particular, clearly separate verified behavior from proposed or untested behavior.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. Include the part revision, commit, materials and measured results in a fit report.
 
 ## Citation
 

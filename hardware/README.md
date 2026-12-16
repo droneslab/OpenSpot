@@ -1,35 +1,26 @@
-# Hardware inventory
+# OpenSpot mount library
 
-The files in this directory capture the current OpenSpot mechanical prototype. They are **alpha artifacts**, not a complete fabrication package. All published models are STEP exports; preferred native CAD sources, dimensioned drawings, tolerances, fastener schedules, print parameters, and assembly procedures remain planned.
+[Parts CSV](parts.csv) · [Viewer and downloads](../docs/quickstart.md) · [Print preparation](../docs/printing.md) · [Earlier designs](legacy/README.md)
 
-## Published designs
+Print one of each standard part. To change the sensor layout, replace the beacon sensor plate with **one** alternate. Both earlier plates still need a physical fit check on this receiver. The gimbal is independent of the mount set.
 
-| Path | Intended use | Maturity |
-| --- | --- | --- |
-| `aux_mount/power-network-aux-box-v6.step` | Enclosure/mount for auxiliary power and network hardware | Alpha reference |
-| `compute_lidar/compute-lidar-mount-v5.step` | Combined Jetson and LiDAR payload structure | Alpha reference |
-| `hot_swap/hot-swap-mount.step` | Base interface for field-swappable sensor payloads | Alpha reference |
-| `hot_swap/head-plate-swap-acc-plate-v2.step` | General accessory plate | Alpha reference |
-| `hot_swap/head-plate-swap-acc-zed2i-v3.step` | ZED 2i accessory plate | Alpha reference |
-| `radio_mount/radio-base-plate-v4.step` | Radio payload base | Alpha reference |
-| `radio_mount/radio-bullet-ac-mount-v5.step` | Ubiquiti Bullet mounting structure | Alpha reference |
-| `radio_mount/temp.step` | Unclassified working model retained for design-history review | **Experimental; do not fabricate** |
+| STEP file | Revision | Standard quantity | Integration notes | Mating part or check |
+| --- | --- | ---: | --- | --- |
+| [Auxiliary riser](mounts/aux/aux-riser.step) | r1 | 1 | [aux](mounts/aux/README.md) | Supports auxiliary box |
+| [Auxiliary box](mounts/aux/aux-enclosure.step) | r1 | 1 | [aux](mounts/aux/README.md) | Four M5 seats under liner |
+| [Lid liner](mounts/aux/aux-lid-liner.step) | r1 | 1 | [aux](mounts/aux/README.md) | Between box and LiDAR plate |
+| [LiDAR plate](mounts/aux/aux-lidar-plate.step) | r1 | 1 | [aux](mounts/aux/README.md) | Check OS-0 pattern and cable exit |
+| [Bullet AC mount](mounts/radio/radio-bullet-mount.step) | r1 | 1 | [radio](mounts/radio/README.md) | Check antenna and clamp clearance |
+| [Swap receiver](mounts/swap/swap-receiver.step) | r1 | 1 | [swap](mounts/swap/README.md) | Accepts one plate |
+| [Compute box](mounts/compute/compute-box.step) | r2 | 1 | [compute](mounts/compute/README.md) | Four M5 seats below beacon box |
+| [Beacon box](mounts/beacon/beacon-enclosure.step) | r1 | 1 | [beacon](mounts/beacon/README.md) | Check Ø5 mm screw paths |
+| [Beacon lid](mounts/beacon/beacon-lid.step) | r1 | 1 | [beacon](mounts/beacon/README.md) | Check hinge pin |
+| [Beacon sensor plate](mounts/swap/swap-beacon-plate.step) | r1 | 1 | [swap](mounts/swap/README.md) | Standard receiver plate |
+| [Utility plate](mounts/swap/swap-accessory-plate.step) | r1 | 0 | [swap](mounts/swap/README.md) | Replaces beacon sensor plate |
+| [ZED 2i plate](mounts/swap/swap-zed2i-plate.step) | r1 | 0 | [swap](mounts/swap/README.md) | Replaces beacon sensor plate |
 
-## Before fabrication
+## Revision and compatibility
 
-1. Confirm the design revision, material, process, fasteners, payload mass, center of mass, and clearance envelope.
-2. Review the current Boston Dynamics payload mechanical and electrical requirements.
-3. Independently validate structural strength, retention, cable strain relief, thermal behavior, and collision clearance.
-4. Treat any file without a released drawing and assembly procedure as experimental.
+Use the current auxiliary box, liner and plate together. The compute box replaces the earlier compute cover. Its revision is independent of the auxiliary box revision. The optional OS-1 reference geometry cannot establish OS-0 fit. The [legacy archive](legacy/README.md) explains the eight previous files.
 
-## Planned reproducibility package
-
-- Native editable CAD and neutral STEP/STL exports.
-- Dimensioned drawings and a fastener/insert schedule.
-- Manufacturing and print settings with material specifications.
-- Assembly photographs and torque guidance.
-- Mass and center-of-mass table for each supported configuration.
-- Electrical schematic, harness drawings, connector pinouts, fused power budget, and thermal results.
-- Calibration transforms and repeatability measurements for each hot-swap plate.
-
-Hardware files released from the public-alpha licensing update onward are licensed under CERN-OHL-W-2.0; see [`../LICENSES/`](../LICENSES/README.md).
+The [catalog](catalog.json) defines part IDs, revisions and print orientations. The [configuration](configurations/payload.json) places the standard parts in the assembly. Follow the [rebuild instructions](../tools/viewer/README.md#rebuild-and-verify) for a combined STEP. Keep STL and 3MF exports local. See [license scope](../LICENSES/README.md).

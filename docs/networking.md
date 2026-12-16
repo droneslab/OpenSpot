@@ -20,7 +20,7 @@ This document describes the current OpenSpot prototype topology: Spot, onboard c
 - **Jetson Orin**  
   - Example IP: `192.168.50.5`.  
 
-- **Ouster OS0 LiDAR**
+- **Ouster OS-0 LiDAR**
   - Example IP: `192.168.50.XXX`.  
 
 - **Wireless bridge**

@@ -6,7 +6,7 @@ OpenSpot separates artifacts that are present from claims that have been validat
 
 | Area | Available now | Required for the next release |
 | --- | --- | --- |
-| Mechanical | STEP models for compute/LiDAR, auxiliary electronics, radio, and hot-swap plates | Native source CAD, drawings, tolerances, materials, and assembly instructions |
+| Mechanical | Ten standard STEP parts, two alternate plates, a local viewer and STL/3MF exports | Native source CAD, drawings, tolerances, materials, and assembly instructions |
 | Electrical | Network/power topology diagram and reference component classes | Schematics, pinouts, harness files, protection strategy, BOM, and measured power/thermal budgets |
 | Networking | Reference IP plan and wireless bridge architecture | Reproducible radio configuration and range/throughput/latency/jitter/packet-loss tests |
 | Software | Experimental OpenSpot Operator repository | Versioned installation, cross-language protocol tests, packaged Deck build, and hardware smoke tests |
@@ -22,7 +22,9 @@ OpenSpot separates artifacts that are present from claims that have been validat
 
 ### Gate 2 — reproducible hardware
 
-- Release native CAD, fabrication exports, drawings, BOM, schematics, harness documentation, and assembly instructions.
+- Verify OS-0 fit, insert retention in both boxes, beacon screw clearance and receiver engagement with each plate.
+- Record slicer profiles and support choices for each tested material.
+- Release native CAD, drawings, BOM, schematics and harness documentation. Publish a photographed, step-by-step assembly guide with fastener lengths and inspection points.
 - Record mass, center of mass, power, thermal, and hot-swap repeatability measurements.
 - Complete one clean rebuild from released documentation.
 

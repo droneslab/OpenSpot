@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OpenSpot • Payload workshop</title>
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.min.js"}}</script></head>
+<body>
+<header><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#76e5c4" stroke-width="2.5"><path d="M3 9 16 2l13 7v14l-13 7-13-7Z M3 9l13 7 13-7M16 16v14 M9 5.5 22 12.5"/></svg><strong>OpenSpot</strong><span>Payload workshop</span><small id="status">Opening models…</small></header>
+<main>
+<aside><div class="tools"><div class="line"><b>Components</b><button id="all">Show all</button></div>
+<input type="search" id="search" placeholder="Find a part or module" aria-label="Find a part">
+<label id="refrow" hidden><input type="checkbox" id="refs"> Reference hardware</label></div>
+<div id="tree"></div>
+<div id="batch"><div class="line"><b id="qty">Print selection</b><button id="clear">Clear</button></div>
+<div class="actions"><button id="zip">STL set</button><button id="plates">3MF plates</button></div></div></aside>
+<section id="stage"><div id="view"></div>
+<nav><button id="home">Isometric</button><button id="top">Top</button><button id="side">Side</button><button id="fit">Fit</button></nav>
+<div role="alert" id="sync" hidden></div><div id="load">Preparing the assembly…</div>
+<div id="dock"><label for="explode">Explode</label><input id="explode" type="range" min="0" max="100" value="0"><output id="percent">0%</output></div></section>
+<article><div class="line"><span class="tag" id="tag">PAYLOAD</span><button id="isolate">Isolate</button></div>
+<h1 id="title">OpenSpot</h1><div id="code"></div>
+<div id="provenance" aria-live="polite">
+<div class="line"><span id="commitLabel">Commit</span><button id="commit" title="Copy full commit ID"></button></div>
+<div id="timeLabel">Updated</div><time id="updated"></time>
+<div id="localState" hidden></div></div>
+<div id="size"></div><p id="note"></p>
+<div id="downloads" class="actions"><button id="stl">↓ STL</button><button id="mf">↓ 3MF</button></div>
+<div id="warning" role="status"></div>
+<details open><summary>Print envelope</summary>
+<div class="fields"><label>X <input id="x" value="250" type="number" min="1"></label><label>Y <input id="y" value="210" type="number" min="1"></label><label>Z <input id="z" value="220" type="number" min="1"></label></div>
+<label class="line">Edge margin (mm)<input type="number" id="margin" min="0" value="4"></label>
+<p id="bed"></p>
+<p>PLA · PETG · ABS<br>Use your slicer profile. Recheck insert fit after material changes.</p></details>
+<footer>Drag to orbit · Scroll to zoom<br>Right-drag to pan · Double-click to isolate</footer></article>
+</main><script type="module" src="/app.mjs"></script></body></html>

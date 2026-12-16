@@ -1,1 +1,9 @@
 .DS_Store
+
+.local/
+node_modules/
+__pycache__/
+*.stl
+*.3mf
+*.f3d
+*.f3z
