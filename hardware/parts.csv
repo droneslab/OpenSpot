@@ -11,4 +11,4 @@ beacon-lid,Beacon lid,beacon,r1,1,,hardware/mounts/beacon/beacon-lid.step,Flat u
 swap-beacon-plate,Beacon sensor plate,swap,r1,1,,hardware/mounts/swap/swap-beacon-plate.step,Mating face down. Inspect the side wings for supports and test the receiver fit.
 swap-accessory-plate,Utility plate,swap,r1,0,swap-beacon-plate,hardware/mounts/swap/swap-accessory-plate.step,Mating face down. Prior configuration. Check the updated receiver fit.
 swap-zed2i-plate,ZED 2i plate,swap,r1,0,swap-beacon-plate,hardware/mounts/swap/swap-zed2i-plate.step,Mating face down. Prior configuration. Inspect camera bracket supports.
-aux-compute-box,Second compute box,aux,r1,0,aux-lidar-plate,hardware/mounts/aux/aux-compute-box.step,Keep the liner. Four Ø5.5 mm holes align with the auxiliary M5 inserts. Install screws from inside before fitting electronics. Print base down.
+aux-compute-box,Second compute box,aux,r2,0,aux-lidar-plate,hardware/mounts/aux/aux-compute-box.step,Flush with the auxiliary box. Keep the liner. Fasten through four Ø5.5 mm floor holes into the M5 inserts. Open top with a plain rim. Print base down.

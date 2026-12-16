@@ -4,26 +4,33 @@ from itertools import product
 import cadquery as cq
 
 mounts = Path(__file__).resolve().parents[2] / 'hardware/mounts'
-source = cq.importers.importStep(str(mounts / 'compute/compute-box.step')).val()
+aux = cq.importers.importStep(str(mounts / 'aux/aux-enclosure.step')).val()
 liner = cq.importers.importStep(str(mounts / 'aux/aux-lid-liner.step')).val()
-# Work in the auxiliary design frame. Rotate the vented walls away from
-# the screw axes and retain the r2 upper insert seats and interior floor.
-center_y = 1.036107171
+# Copy the complete asymmetric perimeter, including both corner radii.
+base = min(aux.Faces(), key=lambda f: f.Center().z)
+outline = base.outerWire()
+seat, floor, height, wall = 154.5, 3.5, 80.15, 2.45
 pitch_x, pitch_y = 142.272428684, 90
+center_y = 1.036107171  # insert pattern is offset from the case center
 clearance = 5.5
-floor = 3.5
-seat = 154.5
 axes = [(sx*pitch_x/2, center_y+sy*pitch_y/2) for sx,sy in product((-1,1),repeat=2)]
-body = source.rotate((0,0,0),(0,0,1),90).translate((0,center_y,seat+floor-27))
-
-def slab(x,y,z,h,r):
-    return (cq.Workplane('XY',origin=(0,center_y,z)).rect(x,y).extrude(h)
-            .edges('|Z').fillet(r).val())
-
-# Remove the four original rail feet below their shoulders. Extend the
-# floor across the liner with a flat underside for printing and clamping.
-trim = slab(220,210,seat-1, floor+19,12).cut(slab(172,153,seat-2,30,11))
-body = body.cut(trim).fuse(slab(173,190,seat,floor-2+.1,13)).clean()
+outer = outline.translate((0,0,seat-base.Center().z))
+inner, = outer.offset2D(-wall)
+body = cq.Solid.extrudeLinear(outer, [], (0,0,height)).cut(
+    cq.Solid.extrudeLinear(inner, [], (0,0,height)).translate((0,0,floor)))
+# The primary compute placement reverses local X and Y in the payload.
+# Match its five sloped louvers per side and two end cable windows.
+mid = outline.BoundingBox().center.y
+for side in (-1,1):
+    for row in range(5):
+        z = seat + floor + 8 + row*12.0208
+        # Shear the slot profile up toward the inside using a diagonal sweep.
+        profile = cq.Workplane('YZ',origin=(side*76,mid,z)).slot2D(120,4.243).val()
+        body = body.cut(cq.Solid.extrudeLinear(profile, [], (side*5,0,-5)))
+for y,x,width,rise in [(-94,32.884,35,1.399),(89,20.386,50,2.799)]:
+    window = (cq.Workplane('XY').box(width,10,25).edges('|Y').fillet(2)
+              .translate((x,y,seat+floor+rise+12.5)).val())
+    body = body.cut(window)
 for x,y in axes:
     body = body.cut(cq.Solid.makeCylinder(clearance/2, floor+2,(x,y,seat-1)))
 body = body.clean()

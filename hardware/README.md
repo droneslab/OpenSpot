@@ -16,7 +16,7 @@ Print one of each standard part. For dual compute, replace the LiDAR plate and s
 | [Beacon box](mounts/beacon/beacon-enclosure.step) | r1 | 1 | [beacon](mounts/beacon/README.md) | Check Ø5 mm screw paths |
 | [Beacon lid](mounts/beacon/beacon-lid.step) | r1 | 1 | [beacon](mounts/beacon/README.md) | Check hinge pin |
 | [Beacon sensor plate](mounts/swap/swap-beacon-plate.step) | r1 | 1 | [swap](mounts/swap/README.md) | Standard receiver plate |
-| [Second compute box](mounts/aux/aux-compute-box.step) | r1 | 0 | [aux](mounts/aux/README.md) | Replaces LiDAR plate and sensor |
+| [Second compute box](mounts/aux/aux-compute-box.step) | r2 | 0 | [aux](mounts/aux/README.md) | Replaces LiDAR plate and sensor |
 | [Utility plate](mounts/swap/swap-accessory-plate.step) | r1 | 0 | [swap](mounts/swap/README.md) | Replaces beacon sensor plate |
 | [ZED 2i plate](mounts/swap/swap-zed2i-plate.step) | r1 | 0 | [swap](mounts/swap/README.md) | Replaces beacon sensor plate |
 

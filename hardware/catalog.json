@@ -196,7 +196,7 @@
     "title": "Second compute box",
     "module": "aux",
     "alias": "Auxiliary compute",
-    "revision": "r1",
+    "revision": "r2",
     "file": "mounts/aux/aux-compute-box.step",
     "printRotation": [
       0,
@@ -204,7 +204,7 @@
       0
     ],
     "lift": 140,
-    "note": "Keep the liner. Four Ø5.5 mm holes align with the auxiliary M5 inserts. Install screws from inside before fitting electronics. Print base down.",
+    "note": "Flush with the auxiliary box. Keep the liner. Fasten through four Ø5.5 mm floor holes into the M5 inserts. Open top with a plain rim. Print base down.",
     "alternate": true,
     "replaces": "aux-lidar-plate"
   }
