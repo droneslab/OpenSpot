@@ -1,0 +1,194 @@
+[
+  {
+    "id": "aux-riser",
+    "title": "Auxiliary riser",
+    "module": "aux",
+    "alias": "Base-riser",
+    "revision": "r1",
+    "file": "mounts/aux/aux-riser.step",
+    "printRotation": [
+      180,
+      0,
+      0
+    ],
+    "lift": -95,
+    "note": "Deck face down, feet upward. Check foot holes and rail access.",
+    "alternate": false
+  },
+  {
+    "id": "aux-enclosure",
+    "title": "Auxiliary box",
+    "module": "aux",
+    "alias": "aux-box",
+    "revision": "r1",
+    "file": "mounts/aux/aux-enclosure.step",
+    "printRotation": [
+      0,
+      0,
+      0
+    ],
+    "lift": 0,
+    "note": "Base down. Four Ø6.5 × 20 mm M5 pilots, 0.1 mm entry bevel. Inspect internal overhangs.",
+    "alternate": false
+  },
+  {
+    "id": "aux-lid-liner",
+    "title": "Lid liner",
+    "module": "aux",
+    "alias": "aux-lid-liner",
+    "revision": "r1",
+    "file": "mounts/aux/aux-lid-liner.step",
+    "printRotation": [
+      180,
+      0,
+      0
+    ],
+    "lift": 85,
+    "note": "Flat face down, locating lip up. Check four Ø5.5 mm screw paths.",
+    "alternate": false
+  },
+  {
+    "id": "aux-lidar-plate",
+    "title": "LiDAR plate",
+    "module": "aux",
+    "alias": "ouster-top-plate",
+    "revision": "r1",
+    "file": "mounts/aux/aux-lidar-plate.step",
+    "printRotation": [
+      0,
+      0,
+      0
+    ],
+    "lift": 140,
+    "note": "Flat underside down. Check OS-1 connector access before fastening.",
+    "alternate": false
+  },
+  {
+    "id": "radio-bullet-mount",
+    "title": "Bullet AC mount",
+    "module": "radio",
+    "alias": "bullet-mount",
+    "revision": "r1",
+    "file": "mounts/radio/radio-bullet-mount.step",
+    "printRotation": [
+      0,
+      0,
+      0
+    ],
+    "lift": 0,
+    "note": "Upright. Inspect clamp bridges and add support where needed. Confirm antenna clearance.",
+    "alternate": false
+  },
+  {
+    "id": "swap-receiver",
+    "title": "Swap receiver",
+    "module": "swap",
+    "alias": "swap-base",
+    "revision": "r1",
+    "file": "mounts/swap/swap-receiver.step",
+    "printRotation": [
+      -0.012067,
+      0,
+      0
+    ],
+    "lift": -65,
+    "note": "Rail feet down. Inspect the bridge below the receiver. Trial-fit the latch before loading.",
+    "alternate": false
+  },
+  {
+    "id": "compute-lidar-cover",
+    "title": "Compute cover",
+    "module": "compute",
+    "alias": "compute-box-lidar-hat",
+    "revision": "r1",
+    "file": "mounts/compute/compute-lidar-cover.step",
+    "printRotation": [
+      0,
+      0,
+      0
+    ],
+    "lift": 0,
+    "note": "Broad base down. Check cable exits and clearance under the power stack.",
+    "alternate": false
+  },
+  {
+    "id": "beacon-enclosure",
+    "title": "Beacon box",
+    "module": "beacon",
+    "alias": "base-container",
+    "revision": "r1",
+    "file": "mounts/beacon/beacon-enclosure.step",
+    "printRotation": [
+      0,
+      0,
+      0
+    ],
+    "lift": 55,
+    "note": "Base down. Check converter and cable clearances before fitting the lid.",
+    "alternate": false
+  },
+  {
+    "id": "beacon-lid",
+    "title": "Beacon lid",
+    "module": "beacon",
+    "alias": "lid",
+    "revision": "r1",
+    "file": "mounts/beacon/beacon-lid.step",
+    "printRotation": [
+      0,
+      0,
+      0
+    ],
+    "lift": 130,
+    "note": "Flat underside down. Check hinge and pin fit before final assembly.",
+    "alternate": false
+  },
+  {
+    "id": "swap-beacon-plate",
+    "title": "Beacon sensor plate",
+    "module": "swap",
+    "alias": "swap-acc-plate",
+    "revision": "r1",
+    "file": "mounts/swap/swap-beacon-plate.step",
+    "printRotation": [
+      -0.012067,
+      0,
+      0
+    ],
+    "lift": 95,
+    "note": "Mating face down. Inspect the side wings for supports and test the receiver fit.",
+    "alternate": false
+  },
+  {
+    "id": "swap-accessory-plate",
+    "title": "Utility plate",
+    "module": "swap",
+    "alias": "head-plate_swap-acc-plate v2",
+    "revision": "r1",
+    "file": "mounts/swap/swap-accessory-plate.step",
+    "printRotation": [
+      -0.012067,
+      0,
+      0
+    ],
+    "lift": 0,
+    "note": "Mating face down. Prior configuration. Check the updated receiver fit.",
+    "alternate": true
+  },
+  {
+    "id": "swap-zed2i-plate",
+    "title": "ZED 2i plate",
+    "module": "swap",
+    "alias": "head-plate_swap-acc-zed2i v3",
+    "revision": "r1",
+    "file": "mounts/swap/swap-zed2i-plate.step",
+    "printRotation": [
+      -0.012067,
+      0,
+      0
+    ],
+    "lift": 0,
+    "note": "Mating face down. Prior configuration. Inspect camera bracket supports.",
+    "alternate": true
+  }
+]
