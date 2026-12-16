@@ -1,38 +1,21 @@
 # Networking reference architecture
 
-This document describes the current OpenSpot prototype topology: Spot, onboard compute and sensors, the field wireless bridge, and the operator-side network. It is a reference architecture, not yet a validated range or performance specification.
+[System architecture](system.md) · [Validation record](validation.md)
 
----
-## System Layout
+The prototype links the payload network to the operator station through a pair of radios. Addresses and device labels below describe an example configuration. The diagram shows the network and power paths, with blue for data, red for power and dotted red for passive PoE.
 
-![Payload Networking Diagram](../media/Spot-Setup.png)
+## System layout
 
-- **Spot**  
-  - GXP port provides power + network.  
-  - Example IPs:  
-    - `192.168.50.3` (GXP)  
-    - `192.168.80.3` ("SpotSpot")  
-    - `10.0.0.3` (Management)  
+![Spot GXP, Jetson and OS-0 connected through a switch and radio bridge to a separately powered operator station](../media/Spot-Setup.png)
 
-- **Payload switch (2.5 GbE)**
-  - Connects Spot, Jetson Orin, Ouster OS-0 sensor, and Ubiquiti Bullet (via PoE injector).  
-
-- **Jetson Orin**  
-  - Example IP: `192.168.50.5`.  
-
-- **Ouster OS-0 LiDAR**
-  - Example IP: `192.168.50.XXX`.  
-
-- **Wireless bridge**
-  - Pair of Ubiquiti Bullets with passive PoE.  
-  - Extends payload network to the operator side.  
-
-- **Operator side**
-  - Router + AP (`192.168.50.1`, SSID: `spotfi-5`).  
-  - Steam Deck connects via Wi-Fi (`192.168.50.XXX`).  
-  - Powered from external power station (e.g., Jackery).  
-
----
+| Endpoint | Connection | Example address |
+| --- | --- | --- |
+| Spot | GXP supplies network access and power | GXP `192.168.50.3`, SpotSpot `192.168.80.3`, management `10.0.0.3` |
+| Jetson Orin | Wired to the 2.5 GbE payload switch | `192.168.50.5` |
+| Ouster OS-0 | Wired to the same switch | Example subnet 192.168.50.x |
+| Ubiquiti Bullet pair | Passive PoE injectors on both sides of the wireless bridge | See diagram |
+| Station router and access point | External power station and local Wi-Fi | `192.168.50.1`, example SSID `spotfi-5` |
+| Steam Deck | Station Wi-Fi for [OpenSpot Operator](system.md#openspot-operator) | Example subnet 192.168.50.x |
 
 ## Safety and deployment notes
 
@@ -40,10 +23,7 @@ This document describes the current OpenSpot prototype topology: Spot, onboard c
 - The prototype uses passive PoE for the illustrated Ubiquiti radios. Passive PoE is not interchangeable with standards-based 802.3af/at/bt; verify voltage, polarity, connector, and device requirements before energizing a link.
 - Add configuration backups, channel/country settings, security configuration, weather protection, strain relief, and a documented recovery path before treating this as a field deployment recipe.
 - A wireless bridge is not a safety channel. Motion must transition to a safe state when commands or heartbeats are lost.
-- **Color coding in the diagram:**
-  - Blue = Network  
-  - Red = Power  
-  - Red dotted = Passive PoE  
+
 ## Validation still required
 
 The public-alpha release does not yet provide repeatable measurements for range, throughput, latency, jitter, packet loss, recovery time, interference, or power consumption. These are tracked in the [release roadmap](roadmap.md).

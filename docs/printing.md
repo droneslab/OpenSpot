@@ -1,5 +1,7 @@
 # Printing and fit checks
 
+[Documentation](README.md) · [System architecture](system.md#mechanical-platform) · [Validation](validation.md)
+
 Use the [workshop](quickstart.md) to export parts in print orientation. STEP files use the part’s design coordinates. The viewer applies the print rotation separately. STL coordinates are millimetres. A 3MF contains geometry and placements. Select your own machine, filament and support profile.
 
 ## Check the bed

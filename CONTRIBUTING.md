@@ -2,6 +2,8 @@
 
 OpenSpot welcomes corrections, new payload adapters, reproduction reports, documentation, and validation data.
 
+Use the [system overview](docs/system.md) to identify affected interfaces and the [reporting guide](docs/validation.md#report-a-result) to document test results. Keep build instructions in the versioned guides alongside the affected design.
+
 ## Before opening a change
 
 - Open an issue for changes that alter a mechanical interface, electrical design, protocol, supported component, or safety-related behavior.

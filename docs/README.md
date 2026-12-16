@@ -1,18 +1,20 @@
-# OpenSpot builder guides
+# OpenSpot documentation
 
-Start with the [workshop quick start](quickstart.md) to explore the payload without a robot or a CAD license.
+[OpenSpot](../README.md) · [System architecture](system.md) · [Validation](validation.md) · [Roadmap](roadmap.md)
 
-| Task | Guide | What you can check |
+Start with the [system diagram](system.md) to trace the path from a sensor on Spot to the operator station. These guides describe the v0.1 public alpha. Use the guides from the same Git revision as your hardware files.
+
+## Choose a task
+
+| Goal | Start here | Expected result |
 | --- | --- | --- |
-| Choose a configuration | [Hardware index](../hardware/README.md) · [CSV](../hardware/parts.csv) | Part revisions, quantities, alternate plates and STEP downloads |
-| Prepare a print | [Printing and fit](printing.md) | Orientation, bed margins, M5 coupon and mating holes |
-| Integrate the payload | [Auxiliary](../hardware/mounts/aux/README.md) · [Compute](../hardware/mounts/compute/README.md) · [Beacon](../hardware/mounts/beacon/README.md) · [Radio](../hardware/mounts/radio/README.md) · [Swap](../hardware/mounts/swap/README.md) | Interfaces and dry-fit checks |
-| Understand the network | [Reference topology](networking.md) | GXP, compute, Ouster OS-0 and field bridge |
-| Change a mount | [Workshop internals](../tools/viewer/README.md) · [Contributing](../CONTRIBUTING.md) | Source files, part history and export checks |
-| Assess readiness | [Roadmap](roadmap.md) | Open hardware, software and field tests |
+| Understand the prototype | [System architecture](system.md) → [Network and power diagram](networking.md) | Identify the onboard devices, radio link and operator equipment. |
+| Choose a sensor layout | [Mount library](../hardware/README.md) → [Swap interface](../hardware/mounts/swap/README.md) | Choose the standard plate or one alternate and identify its mating receiver. |
+| Inspect the design | [Workshop quick start](quickstart.md) → [Parts CSV](../hardware/parts.csv) | Match the selected part to its file and revision, then export it. |
+| Prepare a physical test | [Printing and fit](printing.md) → [Module checks](system.md#mechanical-platform) | Choose an orientation and identify which interfaces to measure before assembly. |
+| Evaluate the software | [Operator scope](system.md#openspot-operator) → [Software milestones](roadmap.md#gate-3--reproducible-software-bring-up) | Distinguish the proposed field workflow from the available desktop tools. |
+| Reproduce or extend a result | [Validation record](validation.md) → [Contributing](../CONTRIBUTING.md) | Run the digital checks or submit a revision-specific test report. |
 
-## Evidence and limits
+## Working from older designs
 
-The public alpha provides digital checks and early fit notes. The reference configuration describes the prototype. Only the Ø6.5 mm M5 coupon has a reported physical fit result for this insert revision. A complete illustrated build guide and independent reproduction remain planned.
-
-Record the date, revision, test environment, method and outcome with each validation claim. Separate observations from proposed changes. [Return to OpenSpot](../README.md)
+Use the [legacy crosswalk](../hardware/legacy/README.md) to identify replacements for older assemblies. For example, the current receiver combines features previously split across a riser and base. The [gimbal](../hardware/gimbal/README.md) has its own reference assembly and does not enter the standard parts count.

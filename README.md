@@ -1,44 +1,46 @@
 # OpenSpot
 
-OpenSpot is a modular research payload for Boston Dynamics Spot. It pairs onboard compute and sensing with a field wireless bridge and a removable sensor plate. This **public alpha** includes the mount designs and a local 3D workshop for inspecting and printing them.
+OpenSpot is a modular payload platform for field robotics research with Boston Dynamics Spot. The University at Buffalo Drones Lab designed it so researchers can change a sensor package while keeping the onboard computer, power distribution and wireless link in place.
 
-[Start the workshop](docs/quickstart.md) · [Browse STEP files](hardware/README.md) · [Print and check fit](docs/printing.md) · [Explore the network](docs/networking.md)
+**v0.1 public alpha** · [System architecture](docs/system.md) · [Builder guides](docs/README.md) · [Validation results](docs/validation.md)
 
-![OpenSpot workshop showing the assembled mounts with the auxiliary box selected](media/workshop.jpg)
+![Earlier OpenSpot layout showing the removable front sensor plate, Jetson enclosure, GPS antenna and rear radio](media/payloads.png)
 
-## Inspect the payload
+*Earlier prototype layout. [Watch the field demonstration](media/real-world-demo.gif) or [compare the current mount set](hardware/README.md). The mount revisions below still need a complete physical rebuild.*
 
-Install Node.js 20 or newer with npm. From a terminal on macOS or Linux, run the following commands.
+## From robot to operator
+
+Spot’s GXP interface supplies power and network access. A switch connects the Jetson Orin, Ouster OS-0 LiDAR and payload radio. Two Ubiquiti Bullet radios bridge the robot network to an operator station with its own power source and access point.
+
+| Subsystem | What you can explore in v0.1 |
+| --- | --- |
+| [Mechanical platform](hardware/README.md) | Ten standard mounts and two alternate plates. The [camera gimbal](hardware/gimbal/README.md) is a separate alpha design. |
+| [Compute and sensing](docs/system.md#compute-and-sensing) | Jetson and LiDAR placement, the removable sensor plate and interfaces awaiting fit checks. |
+| [Power and networking](docs/networking.md) | Prototype power paths, payload switch and radio bridge. Wiring and performance measurements remain open. |
+| [OpenSpot Operator](docs/system.md#openspot-operator) | The experimental Steam Deck interface and Jetson daemon. This repository has no packaged Operator build. |
+| [3D workshop](docs/quickstart.md) | Inspect STEP models, check part revisions and export STL or 3MF files locally. |
+
+## Explore the current hardware
+
+The workshop shows the printable parts in their assembly positions. You can inspect them without a robot or a CAD license.
+
+![Current public workshop with the blue compute box under the orange beacon box and a separate green auxiliary stack](media/workshop.jpg)
+
+With Node.js 20 or newer and npm installed, run this from the repository root on macOS or Linux.
 
 ```sh
-git clone https://github.com/droneslab/OpenSpot.git
-cd OpenSpot
 ./tools/viewer/launch
 ```
 
-The first launch downloads dependencies and converts the STEP files locally. Select a part to see its revision, commit and update time. Drag **Explode** to separate the stacks, then download STL or 3MF. See the [quick start](docs/quickstart.md) for Windows, batch exports and troubleshooting.
+Open the printed address, select **Compute box** and look for **r2**. Drag **Explode** to see how the beacon box sits above it. The [quick start](docs/quickstart.md) covers Windows, exports and troubleshooting.
 
-## Choose what to print
+## Build and evaluate
 
-The [parts list](hardware/parts.csv) covers ten mounts for the standard build and two alternative sensor plates. Print one plate per receiver. The [hardware index](hardware/README.md) links each STEP file and explains which parts mate. The gimbal is a separate design under `hardware/gimbal/`.
+Choose one plate for the [quick-swap receiver](hardware/mounts/swap/README.md). Follow the [printing guide](docs/printing.md) before committing to a full box. Digital checks cover all twelve models. Only the Ø6.5 mm M5 insert coupon has a reported physical fit result for the current insert design.
 
-Both the auxiliary box and compute box r2 have four Ø6.5 mm top seats for M5 heat-set inserts. **Try a coupon first.** Only the coupon has a reported fit result. The [printing guide](docs/printing.md) covers the two different screw paths and the checks to make before committing to a full box.
+Review Boston Dynamics’ payload requirements and assess mechanical, electrical and operational risks before fabrication or use. Operator has no certified emergency-stop function.
 
-## Reference system
-
-![OpenSpot prototype with its payload modules](media/payloads.png)
-
-The team uses an NVIDIA Jetson Orin and an **Ouster OS-0** LiDAR. The optional local assembly overlay shows an OS-1 placeholder. Check the physical OS-0 against the plate and cable route before fastening.
-
-Spot’s GXP interface connects the payload to a 2.5 GbE switch. Two Ubiquiti Bullet radios bridge the network to an operator-side access point with portable power. See the [network diagram](docs/networking.md) for the example addresses and power paths. The Steam Deck interface and Jetson daemon remain experimental.
-
-[Watch the prototype demonstration](media/real-world-demo.gif) · [Read the documentation](docs/README.md) · [Review release criteria](docs/roadmap.md)
-
-## Build status and contributions
-
-Prototype demonstrations predate validation of these mount revisions. Native CAD history, drawings, complete BOM, wiring, power and thermal measurements, network benchmarks and an independent rebuild are still pending. Review Boston Dynamics’ payload requirements and assess the mechanical, electrical and operational risks before fabrication or use. Operator has no certified emergency-stop function.
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. Include the part revision, commit, materials and measured results in a fit report.
+To help another lab reproduce your results, [report the revision, method and measurements](docs/validation.md#report-a-result). See the [roadmap](docs/roadmap.md) for open tests and [contribution guide](CONTRIBUTING.md) for proposed changes.
 
 ## Citation
 

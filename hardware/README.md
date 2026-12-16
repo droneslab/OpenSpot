@@ -1,8 +1,8 @@
 # OpenSpot mount library
 
-[Parts CSV](parts.csv) · [Viewer and downloads](../docs/quickstart.md) · [Print preparation](../docs/printing.md) · [Earlier designs](legacy/README.md)
+[System architecture](../docs/system.md#mechanical-platform) · [Parts CSV](parts.csv) · [Viewer and downloads](../docs/quickstart.md) · [Print preparation](../docs/printing.md) · [Earlier designs](legacy/README.md)
 
-Print one of each standard part. To change the sensor layout, replace the beacon sensor plate with **one** alternate. Both earlier plates still need a physical fit check on this receiver. The gimbal is independent of the mount set.
+Print one of each standard part. To change the sensor layout, replace the beacon sensor plate with **one** alternate. Both earlier plates still need a physical fit check on this receiver. The [gimbal](gimbal/README.md) is independent of the mount set.
 
 | STEP file | Revision | Standard quantity | Integration notes | Mating part or check |
 | --- | --- | ---: | --- | --- |

@@ -1,5 +1,7 @@
 # From STEP to a print file
 
+[Documentation](README.md) · [System architecture](system.md#3d-workshop) · [Validation](validation.md)
+
 Use a WebGL 2 browser, Node.js 20 or newer and npm. Start from the repository root, where you can see `OpenSpot.command`. A Git checkout gives you the complete part history. If you downloaded an archive, extract it first.
 
 ## 1. Launch locally

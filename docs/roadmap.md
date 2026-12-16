@@ -1,16 +1,13 @@
 # Release status and roadmap
 
-OpenSpot separates artifacts that are present from claims that have been validated. The current repository is a **public alpha**.
+The [v0.1 validation record](validation.md) describes what another lab can check today. The versions below are proposed milestones. Each gate lists the evidence needed to reach it.
 
-## Current status
-
-| Area | Available now | Required for the next release |
-| --- | --- | --- |
-| Mechanical | Ten standard STEP parts, two alternate plates, a local viewer and STL/3MF exports | Native source CAD, drawings, tolerances, materials, and assembly instructions |
-| Electrical | Network/power topology diagram and reference component classes | Schematics, pinouts, harness files, protection strategy, BOM, and measured power/thermal budgets |
-| Networking | Reference IP plan and wireless bridge architecture | Reproducible radio configuration and range/throughput/latency/jitter/packet-loss tests |
-| Software | Experimental OpenSpot Operator repository | Versioned installation, cross-language protocol tests, packaged Deck build, and hardware smoke tests |
-| Validation | Internal prototype and field demonstration media | Published test protocols, raw logs, failure cases, and an independent reproduction |
+| Target | Outcome |
+| --- | --- |
+| v0.1 · Documented public alpha | Explore the [platform](system.md) and repeat the digital mount checks. |
+| v0.2 · Reproducible hardware | Rebuild a physical payload using published files and procedures. |
+| v0.3 · Integrated software | Bring up Operator and verify communication with the Jetson. |
+| v1.0 · Measured field validation | Reproduce field experiments using versioned hardware, software and data. |
 
 ## Release gates
 
@@ -18,7 +15,9 @@ OpenSpot separates artifacts that are present from claims that have been validat
 
 - Inventory every released artifact and mark its maturity.
 - Publish project scope, limitations, contribution rules, and scoped licenses.
-- Provide an honest system diagram and reference configuration.
+- Document the reference configuration and distinguish earlier prototype media from current CAD.
+- Confirm redistribution rights for media and clarify the license for the viewer and CAD scripts. The [license scope](../LICENSES/README.md) does not explicitly cover these tools.
+- Record the release commit, tested environment, checksums and [verification results](validation.md). Check that the public archive opens without private assets and includes its part history snapshot.
 
 ### Gate 2 — reproducible hardware
 
