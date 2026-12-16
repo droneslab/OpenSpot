@@ -7,6 +7,8 @@ const colors={aux:'#138f83',compute:'#4778b5',beacon:'#bf713d',swap:'#7264b4',ra
 const parts=[],selected=new Set(),hidden=new Set(),iso=new T.Vector3(1,.55,.62).normalize(),ray=new T.Raycaster();
 let version,historyByPart,checking,stale=false;
 let current,solo=false,renderer,controls,frame,refLoaded=false,loading=false;
+const dual=new URLSearchParams(location.search).get('aux')==='compute';
+const excluded=new Set(dual?['os1','aux-lidar-plate']:['aux-compute-box']);
 const get=async url=>{let r=await fetch('/'+url);if(!r.ok)throw Error('Cannot load '+url);return r.json()};
 function paint(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;renderer.render(scene,camera)})}
 function fit(direction){
@@ -37,7 +39,7 @@ function attach(p){
   p.title='OS-0 location · OS-1 proxy';
   p.note='The build uses an Ouster OS-0. The supplied STEP uses an OS-1 as a placeholder. Verify the OS-0 mounting pattern and cable clearance on your hardware.';
  }
- let g=new T.Group(),mat=new T.MeshStandardMaterial({color:p.reference?'#899aa5':colors[p.module],roughness:.68,metalness:.12,side:T.DoubleSide,flatShading:true});
+ let g=new T.Group(),mat=new T.MeshStandardMaterial({color:p.reference?'#899aa5':p.id==='aux-compute-box'?'#4778b5':colors[p.module],roughness:.68,metalness:.12,side:T.DoubleSide,flatShading:true});
  for(let m of p.meshes){
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(m.xyz,3));geo.setIndex(m.tri);geo.computeVertexNormals();
   const mesh=new T.Mesh(geo,mat);mesh.userData.part=p;
@@ -135,7 +137,7 @@ function tree(){
     let cb=document.createElement('input');cb.type='checkbox';cb.checked=selected.has(p);cb.setAttribute('aria-label','Print '+p.title);
     cb.onchange=()=>{if(cb.checked)selected.add(p);else selected.delete(p);batch()};row.append(cb)
    }
-   let dot=document.createElement('i');dot.style.background=p.reference?'#899aa5':colors[p.module];row.append(dot);
+   let dot=document.createElement('i');dot.style.background=p.reference?'#899aa5':p.id==='aux-compute-box'?'#4778b5':colors[p.module];row.append(dot);
    let b=document.createElement('button');b.className='name';b.textContent=p.title;b.onclick=()=>choose(p);row.append(b);
    if(!p.alternate){
     let eye=document.createElement('button');eye.className='eye'+(p.group.visible?'':' muted');eye.setAttribute('aria-label',(p.group.visible?'Hide ':'Show ')+p.title);
@@ -159,10 +161,10 @@ async function toggleRef(){
  if(loading)return;
  if($('refs').checked&&!refLoaded){
   loading=true;$('status').textContent='Loading reference hardware…';
-  try{(await get('references?v='+version)).forEach(attach);refLoaded=true} catch(e){$('refs').checked=false;$('warning').textContent=e.message}finally{loading=false}
+  try{(await get('references?v='+version)).filter(p=>!excluded.has(p.id)).forEach(attach);refLoaded=true} catch(e){$('refs').checked=false;$('warning').textContent=e.message}finally{loading=false}
  }
  if(current.reference&&!$('refs').checked){current=parts[1];solo=false}
- $('status').textContent='10 mounts · 2 alternates'+($('refs').checked?' · 11 references':'');
+ $('status').textContent='10 mounts · 2 alternates'+($('refs').checked?' · '+parts.filter(p=>p.reference).length+' references':'');
  update(true);tree();details()
 }
 async function main(){
@@ -172,7 +174,14 @@ async function main(){
  scene.add(new T.HemisphereLight(0xffffff,0xd0dee3,1.65));
  for(let [x,y,z,w] of [[3,-4,6,2],[0,3,2,1.35],[-2,1,-1,.5]]){let l=new T.DirectionalLight(0xffffff,w);l.position.set(x,y,z);scene.add(l)}
  const snapshot=await get('catalog');
- const {catalog,config,refs}=snapshot;
+ const {config,refs}=snapshot;
+ const catalog=snapshot.catalog.filter(p=>!excluded.has(p.id));
+ $('stack').value=dual?'compute':'lidar';
+ $('stack').onchange=()=>{
+  const url=new URL(location.href);
+  url.searchParams.set('aux',$('stack').value);
+  location.assign(url);
+ };
  if(!snapshot.version){
   $('status').textContent='Older viewer';
   $('load').innerHTML='This viewer is out of date. <a href="http://127.0.0.1:62547/">Open the current OpenSpot viewer</a>';
@@ -182,8 +191,8 @@ async function main(){
  const saved=JSON.parse(sessionStorage.getItem('openspot-view')||'null');
  sessionStorage.removeItem('openspot-view');
  const models=await Promise.all(catalog.map(p=>get(p.id+"?v="+version)));
- catalog.forEach((p,i)=>attach({...p,meshes:[models[i]],matrix:config.placements[p.id]}));
- current=parts[1];$('load').hidden=true;$('refrow').hidden=!refs;
+ catalog.forEach((p,i)=>attach({...p,meshes:[models[i]],alternate:p.replaces?false:p.alternate,matrix:config.placements[p.id]}));
+ current=dual?parts.find(p=>p.id==='aux-compute-box'):parts[1];$('load').hidden=true;$('refrow').hidden=!refs;
  $('refs').onchange=toggleRef;$('refs').checked=refs&&(saved?.refs??true);
  $('search').oninput=tree;$('clear').onclick=()=>{selected.clear();tree()};
  $('home').onclick=()=>fit(iso);$('top').onclick=()=>fit(new T.Vector3(0,0,1));$('side').onclick=()=>fit(new T.Vector3(1,0,0));$('fit').onclick=()=>fit();

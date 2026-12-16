@@ -52,7 +52,7 @@ with zipfile.ZipFile(out/'openspot-plates.zip') as z:
   for name,faces in read3mf(z.read(p)):
    check(name,faces,grouped=True)
    grouped.append(name)
- assert len(grouped)==len(names)==12 and set(grouped)==names
+ assert len(grouped)==len(names)==13 and set(grouped)==names
 with zipfile.ZipFile(out/'openspot-stls.zip') as z:
- assert len(z.namelist())==12
+ assert len(z.namelist())==13
  for n in names:assert z.read(n+'.stl')==(out/(n+'.stl')).read_bytes()

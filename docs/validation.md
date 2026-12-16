@@ -20,7 +20,7 @@ Use the repository root with Node.js 20 or newer, npm and Python 3. The recorded
 
 1. Open the workshop. Expect ten mounts and two alternates. Select **Compute box**, confirm **r2**, isolate it and export a 3MF. The public workflow needs no reference assembly.
 2. Run the [rebuild and verification commands](../tools/viewer/README.md#rebuild-and-verify). They regenerate the combined STEP and local exports. Save any previous results you want to compare first.
-3. Check for successful exits and **12 parts, 11 plates** when including both alternates with the default 250 × 210 × 220 mm bed and 4 mm margin. The ten-part assembly excludes both alternates.
+3. Check for successful exits and **13 parts, 12 plates** when including both alternate sensor plates and the optional second compute box with the default 250 × 210 × 220 mm bed and 4 mm margin. The ten-part assembly excludes both alternates.
 4. The independent verifier compares STL and 3MF triangles, closed edges, positive volume, receiver bed contact and grouped placement. The optional comparison to original assembly landmarks requires the matching cached baseline. Record whether it ran.
 
 The all-parts test includes mutually exclusive plates. Use the [standard quantities](../hardware/README.md) when preparing a build.

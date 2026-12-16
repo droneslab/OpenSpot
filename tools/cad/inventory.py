@@ -16,7 +16,7 @@ for item in json.loads((hardware / "catalog.json").read_text()):
     if not (hardware / item["file"]).is_file():
         raise FileNotFoundError(item["file"])
     writer.writerow([item["id"], item["title"], item["module"], item["revision"],
-                     int(not item["alternate"]), "swap-beacon-plate" if item["alternate"] else "",
+                     int(not item["alternate"]), item.get("replaces", "swap-beacon-plate" if item["alternate"] else ""),
                      "hardware/" + item["file"], item["note"]])
 target = hardware / "parts.csv"
 if args.check:

@@ -32,6 +32,7 @@ async function run(){
   const rings={
    'compute-box':[[6.5,83.65],[6.5,103.55],[6.7,103.65]],
    'aux-enclosure':[[6.5,133],[6.5,152.9],[6.7,153]],
+   'aux-compute-box':[[5.5,154.5],[5.5,158]],
    'aux-lid-liner':[[5.5,153],[5.5,154.5]],
    'aux-lidar-plate':[[5.5,154.5],[5.5,158]]
   }[p.id];

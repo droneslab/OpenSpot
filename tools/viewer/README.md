@@ -16,6 +16,8 @@ The first reference import takes longer. It checks the source hash and uses the 
 
 ## Inspect and export
 
+The **Auxiliary stack** selector changes the complete assembly. Append `?aux=compute` to the printed workshop URL to open the second compute box directly. The default layout uses the LiDAR plate. Each layout offers ten mounts and two alternate sensor plates.
+
 - Click geometry or a component name. Double-click the model or select Isolate to inspect it. Show all resets the view. Use the eye to hide a part. Selecting either older plate opens it separately.
 - Drag to orbit, right-drag to pan and scroll to zoom. Explode uses illustrative offsets. It does not simulate motion or insertion order.
 - Download STL or 3MF from the selected part. Check multiple rows to create an STL archive or named 3MF plates. Each selected item occurs once. Multiple beds produce a ZIP. Uncheck alternates for the current build.

@@ -190,5 +190,22 @@
     "lift": 0,
     "note": "Mating face down. Prior configuration. Inspect camera bracket supports.",
     "alternate": true
+  },
+  {
+    "id": "aux-compute-box",
+    "title": "Second compute box",
+    "module": "aux",
+    "alias": "Auxiliary compute",
+    "revision": "r1",
+    "file": "mounts/aux/aux-compute-box.step",
+    "printRotation": [
+      0,
+      0,
+      0
+    ],
+    "lift": 140,
+    "note": "Keep the liner. Four Ø5.5 mm holes align with the auxiliary M5 inserts. Install screws from inside before fitting electronics. Print base down.",
+    "alternate": true,
+    "replaces": "aux-lidar-plate"
   }
 ]

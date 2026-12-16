@@ -146,6 +146,7 @@ placements={}
 for module,name,body,definition in parts:
  write_step(ROOT/'hardware/mounts'/module,name,body)
  placements[name]=[round(v,12) for row in world[definition] for v in row]
+placements['aux-compute-box']=placements['aux-lidar-plate']
 (ROOT/'hardware/configurations/payload.json').write_text(json.dumps(dict(sourceSHA256=digest,units='mm',placements=placements),indent=2)+'\n')
 
 # This local file contains the user's third-party reference geometry. Never stage it.

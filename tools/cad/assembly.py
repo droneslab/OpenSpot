@@ -26,7 +26,7 @@ ctx=add("PRODUCT_CONTEXT('part definition',#%d,'mechanical')"%app)
 pdc=add("PRODUCT_DEFINITION_CONTEXT('part definition',#%d,'design')"%app)
 assembly,ps=product('OpenSpot mounts','r2')
 origin=axis([1,0,0,0,0,1,0,0,0,0,1,0])
-locations={key:axis(m) for key,m in config['placements'].items()}
+locations={key:axis(m) for key,m in config['placements'].items() if key != 'aux-compute-box'}
 units=add("(LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.))")
 angle=add("(NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.))")
 solid=add("(NAMED_UNIT(*) SI_UNIT($,.STERADIAN.) SOLID_ANGLE_UNIT())")

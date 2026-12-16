@@ -2,7 +2,7 @@
 
 [System architecture](../docs/system.md#mechanical-platform) · [Parts CSV](parts.csv) · [Viewer and downloads](../docs/quickstart.md) · [Print preparation](../docs/printing.md) · [Earlier designs](legacy/README.md)
 
-Print one of each standard part. To change the sensor layout, replace the beacon sensor plate with **one** alternate. Both earlier plates still need a physical fit check on this receiver. The [gimbal](gimbal/README.md) is independent of the mount set.
+Print one of each standard part. For dual compute, replace the LiDAR plate and sensor with the second compute box and retain the liner. To change the sensor layout, replace the beacon sensor plate with **one** alternate. Both earlier plates still need a physical fit check on this receiver. The [gimbal](gimbal/README.md) is independent of the mount set.
 
 | STEP file | Revision | Standard quantity | Integration notes | Mating part or check |
 | --- | --- | ---: | --- | --- |
@@ -16,6 +16,7 @@ Print one of each standard part. To change the sensor layout, replace the beacon
 | [Beacon box](mounts/beacon/beacon-enclosure.step) | r1 | 1 | [beacon](mounts/beacon/README.md) | Check Ø5 mm screw paths |
 | [Beacon lid](mounts/beacon/beacon-lid.step) | r1 | 1 | [beacon](mounts/beacon/README.md) | Check hinge pin |
 | [Beacon sensor plate](mounts/swap/swap-beacon-plate.step) | r1 | 1 | [swap](mounts/swap/README.md) | Standard receiver plate |
+| [Second compute box](mounts/aux/aux-compute-box.step) | r1 | 0 | [aux](mounts/aux/README.md) | Replaces LiDAR plate and sensor |
 | [Utility plate](mounts/swap/swap-accessory-plate.step) | r1 | 0 | [swap](mounts/swap/README.md) | Replaces beacon sensor plate |
 | [ZED 2i plate](mounts/swap/swap-zed2i-plate.step) | r1 | 0 | [swap](mounts/swap/README.md) | Replaces beacon sensor plate |
 

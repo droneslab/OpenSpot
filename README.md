@@ -14,7 +14,7 @@ Spot’s GXP interface supplies power and network access. A switch connects the 
 
 | Subsystem | What you can explore in v0.1 |
 | --- | --- |
-| [Mechanical platform](hardware/README.md) | Ten standard mounts and two alternate plates. The [camera gimbal](hardware/gimbal/README.md) is a separate alpha design. |
+| [Mechanical platform](hardware/README.md) | Ten standard mounts, two alternate plates and an [optional second compute box](hardware/mounts/aux/README.md#optional-second-compute-box). The [camera gimbal](hardware/gimbal/README.md) is a separate alpha design. |
 | [Compute and sensing](docs/system.md#compute-and-sensing) | Jetson and LiDAR placement, the removable sensor plate and interfaces awaiting fit checks. |
 | [Power and networking](docs/networking.md) | Prototype power paths, payload switch and radio bridge. Wiring and performance measurements remain open. |
 | [OpenSpot Operator](docs/system.md#openspot-operator) | The experimental Steam Deck interface and Jetson daemon. This repository has no packaged Operator build. |
@@ -36,7 +36,7 @@ Open the printed address, select **Compute box** and look for **r2**. Drag **Exp
 
 ## Build and evaluate
 
-Choose one plate for the [quick-swap receiver](hardware/mounts/swap/README.md). Follow the [printing guide](docs/printing.md) before committing to a full box. Digital checks cover all twelve models. Only the Ø6.5 mm M5 insert coupon has a reported physical fit result for the current insert design.
+Choose one plate for the [quick-swap receiver](hardware/mounts/swap/README.md). Follow the [printing guide](docs/printing.md) before committing to a full box. Digital checks cover all thirteen models. Only the Ø6.5 mm M5 insert coupon has a reported physical fit result for the current insert design.
 
 Review Boston Dynamics’ payload requirements and assess mechanical, electrical and operational risks before fabrication or use. Operator has no certified emergency-stop function.
 

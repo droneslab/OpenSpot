@@ -19,6 +19,8 @@ The first installation needs internet access. The viewer runs on your computer. 
 
 ![The ten mounts in their assembly positions, with the auxiliary box selected](../media/workshop.jpg)
 
+Use **Auxiliary stack** to switch between the LiDAR plate and the [second compute box](../hardware/mounts/aux/README.md#optional-second-compute-box). Switching reloads the assembly and clears print selections. The optional overlay hides the LiDAR proxy in dual-compute mode.
+
 ## 2. Check a part
 
 Select **Compute box** in the model or list. Look for **r2** and `compute-box.step`. Click the commit to copy its full ID. Updated shows local time for the last change to the STEP, its catalog entry or its placement. An archive without a history snapshot shows file times instead.
