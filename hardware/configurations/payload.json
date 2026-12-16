@@ -110,7 +110,7 @@
       0.0,
       1.0
     ],
-    "compute-lidar-cover": [
+    "compute-box": [
       -1.0,
       0.0,
       0.0,

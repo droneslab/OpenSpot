@@ -96,19 +96,19 @@
     "alternate": false
   },
   {
-    "id": "compute-lidar-cover",
-    "title": "Compute cover",
+    "id": "compute-box",
+    "title": "Compute box",
     "module": "compute",
-    "alias": "compute-box-lidar-hat",
-    "revision": "r1",
-    "file": "mounts/compute/compute-lidar-cover.step",
+    "alias": "compute-box-lidar-hat compute-lidar-cover Compute cover",
+    "revision": "r2",
+    "file": "mounts/compute/compute-box.step",
     "printRotation": [
       0,
       0,
       0
     ],
     "lift": 0,
-    "note": "Broad base down. Check cable exits and clearance under the power stack.",
+    "note": "Base down. Four Ø6.5 × 20 mm M5 top bores with 0.1 mm entry bevels. Check screw clearance through the beacon box.",
     "alternate": false
   },
   {
